@@ -33,6 +33,7 @@ function errorResponse(status, message) {
 // Domini autorizzati a chiamare il Worker (anti-abuse)
 // Aggiungere il proprio dominio GitHub Pages qui
 const ALLOWED_ORIGINS = [
+  'https://casplo2gpx-web.speleopop.it',
   'https://poporni.github.io',
   'http://localhost',
   'http://127.0.0.1',
