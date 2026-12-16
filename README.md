@@ -265,6 +265,13 @@ https://creativecommons.org/licenses/by-nc-nd/3.0/it/
 
 ---
 
+## Segnalazioni e contatti
+
+- **Bug e idee di miglioramento**: apri una Issue su GitHub.
+- **Problemi di sicurezza**: non aprire una Issue pubblica. Usa il pulsante "Report a vulnerability" nella scheda Security del repository, oppure scrivi a info@speleopop.it. Vedi `SECURITY.md`.
+
+---
+
 ## Se fai un fork
 
 Se pubblichi una tua copia dell'app, ricordati di:
