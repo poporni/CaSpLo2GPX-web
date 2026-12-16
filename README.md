@@ -3,6 +3,9 @@
 **CaSpLo2GPX web** è la versione browser di CaSpLo2GPX.
 Scarica il Catasto Speleologico Lombardo e lo converte in GPX direttamente nel browser, senza installare nulla. Funziona da PC, tablet e smartphone.
 
+**Usala online:** https://casplo2gpx-web.speleopop.it  
+**Pagina del progetto:** https://speleopop.it/casplo2gpx/
+
 ---
 
 <img width="1920" height="869" alt="CaSpLo2GPX-web-07-31-2026_02_18_PM" src="https://github.com/user-attachments/assets/206935a6-e8b9-47fc-a4d0-706195bb11e9" />
@@ -262,6 +265,16 @@ https://creativecommons.org/licenses/by-nc-nd/3.0/it/
 
 ---
 
+## Se fai un fork
+
+Se pubblichi una tua copia dell'app, ricordati di:
+
+1. **File `CNAME`**: contiene il dominio dell'autore. Cancellalo o sostituiscilo con il tuo, altrimenti la pubblicazione su GitHub Pages può dare errore.
+2. **Cloudflare Worker**: pubblicalo nel tuo account Cloudflare e, in `cloudflare-worker.js`, scrivi il tuo indirizzo in `ALLOWED_ORIGINS` (solo dominio, senza percorso). Altrimenti l'app mostra "Origine non autorizzata". L'indirizzo del tuo Worker va indicato in `js/downloader.js` (`KML_WORKER_URL`) e in `index.html` (`connect-src` della CSP).
+3. **Dominio personalizzato** (facoltativo): in GitHub vai su Settings → Pages e aggiungi il dominio; nel DNS crea un record CNAME verso `<utente>.github.io` (senza il nome del repository, con proxy DNS di Cloudflare **spento**); poi attiva "Enforce HTTPS".
+
+---
+
 ## Licenza
 
 Il software **CaSpLo2GPX web** è distribuito con licenza **GNU Affero General Public License v3.0 (AGPL-3.0)**.
@@ -273,6 +286,8 @@ Vedi il file `LICENSE` per il testo completo della licenza.
 ## Sviluppatore
 
 **poporni**
+
+Contatti: info@speleopop.it
 
 ---
 
@@ -359,3 +374,12 @@ Rilascio di stabilità CI e fix Worker.
 
 **Fix Cloudflare Worker**
 - Corretto `ALLOWED_ORIGINS`: il browser invia come `Origin` solo il dominio base (`https://poporni.github.io`) senza il path — il controllo ora corrisponde correttamente e il download del KML funziona da GitHub Pages
+
+### 1.0.3
+Aggiornamento per il nuovo dominio e documentazione.
+
+- **Nuovo indirizzo**: l'app è ora online su https://casplo2gpx-web.speleopop.it (pagina del progetto: https://speleopop.it/casplo2gpx/)
+- **README**: aggiunti i link all'app, il contatto info@speleopop.it e la sezione "Se fai un fork" (CNAME, Worker, dominio personalizzato)
+- **Worker**: commento di `ALLOWED_ORIGINS` più chiaro per chi fa un fork (nessun cambiamento di comportamento)
+- **Leaflet.draw**: versione allineata a 1.0.4 tra `index.html` e `package.json`
+- **Versione** 1.0.3 in app.js, cloudflare-worker.js, package.json e footer HTML

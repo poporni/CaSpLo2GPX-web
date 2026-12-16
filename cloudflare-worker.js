@@ -14,7 +14,7 @@
 const KML_URL   = 'https://www.speleolombardia.it/catasto/openkis_kml.php?mod=caves&lat=45,8&lon=9.5&zoom=8&iconsize=1.5';
 const CACHE_TTL = 60 * 60 * 24; // 24 ore
 
-const WORKER_VERSION = '1.0.2';
+const WORKER_VERSION = '1.0.3';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin':  '*',
@@ -30,8 +30,12 @@ function errorResponse(status, message) {
   });
 }
 
-// Domini autorizzati a chiamare il Worker (anti-abuse)
-// Aggiungere il proprio dominio GitHub Pages qui
+// Domini autorizzati a chiamare il Worker (anti-abuse).
+// Se fai un fork: sostituisci questi indirizzi con i tuoi, altrimenti l'app
+// mostrerà "Origine non autorizzata".
+// Scrivi solo il dominio base (es. https://utente.github.io), SENZA percorso:
+// il browser invia come Origin solo il dominio.
+// Mantieni localhost / 127.0.0.1 se vuoi provare l'app in locale.
 const ALLOWED_ORIGINS = [
   'https://casplo2gpx-web.speleopop.it',
   'https://poporni.github.io',
