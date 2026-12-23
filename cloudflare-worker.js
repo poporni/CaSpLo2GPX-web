@@ -14,7 +14,7 @@
 const KML_URL   = 'https://www.speleolombardia.it/catasto/openkis_kml.php?mod=caves&lat=45,8&lon=9.5&zoom=8&iconsize=1.5';
 const CACHE_TTL = 60 * 60 * 24; // 24 ore
 
-const WORKER_VERSION = '1.0.3';
+const WORKER_VERSION = '1.0.4';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin':  '*',

@@ -1,6 +1,6 @@
 {
   "name": "casplo2gpx-web",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Web app per scaricare e convertire il Catasto Speleologico Lombardo in GPX",
   "private": true,
   "type": "module",

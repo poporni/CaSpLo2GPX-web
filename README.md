@@ -217,6 +217,21 @@ Il primo utente di ogni giornata aggiorna la cache Cloudflare; tutti gli altri r
 
 ---
 
+## Confini delle province
+
+Il filtro per provincia assegna ogni grotta alla provincia in cui cade il suo punto.
+
+- **Fonte:** Istat, *Confini delle unità amministrative a fini statistici* al 1° gennaio 2026 (versione generalizzata), ottenuti tramite il progetto [OnData confini-amministrativi-istat](https://github.com/ondata/confini-amministrativi-istat) (https://confini-amministrativi.it, release `20260101`).
+- **Licenza dei dati:** Istat, [Creative Commons Attribuzione 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.it).
+- **Province:** le 12 lombarde (BG, BS, CO, CR, LC, LO, MB, MI, MN, PV, SO, VA), salvate nel file statico `data/province-lombardia.geojson`.
+- **Semplificazione:** nessuna oltre quella già presente nella versione generalizzata Istat. Sono state solo arrotondate le coordinate a 5 decimali (circa 1 m) e rimossi gli attributi non necessari. Il file pesa circa 220 KB.
+- **Regola di assegnazione:** la grotta appartiene alla provincia il cui poligono contiene il suo punto. Se il punto cade appena fuori da ogni poligono (nel KML di dicembre 2026 succede a 3 grotte su 7.187, a 7-86 m dal bordo) viene assegnata alla provincia più vicina. Un punto esattamente sul confine va alla prima provincia in ordine di sigla.
+- **Verifica:** sul KML del 22/12/2026 i conteggi risultano BG 2.374, BS 1.175, CO 823, LC 2.031, MB 3, MI 2, PV 8, SO 281, VA 490.
+
+Per rigenerare il file: scaricare da `https://confini-amministrativi.it/api/v2/it/20260101/unita-territoriali-sovracomunali/<codice>.geo.json` i codici 12 (VA), 13 (CO), 14 (SO), 215 (MI), 16 (BG), 17 (BS), 18 (PV), 19 (CR), 20 (MN), 97 (LC), 98 (LO), 108 (MB), unire le feature, tenere solo `sigla` e `den_uts` (come `nome`), arrotondare le coordinate a 5 decimali e ordinare per sigla.
+
+---
+
 ## Struttura del progetto
 
 ```
@@ -234,6 +249,8 @@ CaSpLo2GPX-web/
 │       └── ci.yml            ← lint + build automatici
 ├── css/
 │   └── style.css
+├── data/
+│   └── province-lombardia.geojson  ← confini Istat delle province lombarde
 ├── js/
     ├── app.js                ← controller principale
     ├── baselayers.js         ← configurazione layer OpenStreetMap e Tracestrack
@@ -242,7 +259,7 @@ CaSpLo2GPX-web/
     ├── map.js                ← Leaflet, clustering, disegno area
     ├── parser.js             ← parsing KML
     ├── exporter.js           ← generazione e download GPX
-    ├── geometry.js           ← filtri provincia e poligono
+    ├── geometry.js           ← filtri provincia (confini Istat) e poligono
     └── downloader.js         ← fetch dal Cloudflare Worker
 └── scripts/
     └── backup-openkis.js     ← backup archivistico KML/JSON/media pubblici
@@ -390,3 +407,13 @@ Aggiornamento per il nuovo dominio e documentazione.
 - **Worker**: commento di `ALLOWED_ORIGINS` più chiaro per chi fa un fork (nessun cambiamento di comportamento)
 - **Leaflet.draw**: versione allineata a 1.0.4 tra `index.html` e `package.json`
 - **Versione** 1.0.3 in app.js, cloudflare-worker.js, package.json e footer HTML
+
+### 1.0.4
+Filtro per provincia con i confini ufficiali Istat.
+
+- **Province**: ogni grotta è assegnata alla provincia il cui poligono Istat contiene il suo punto (prima si usavano rettangoli approssimati, che si sovrapponevano e mostravano grotte di altre province)
+- **12 province**: il menu comprende ora tutte le province lombarde (aggiunte Cremona, Lodi, Mantova, Milano, Monza e della Brianza)
+- **Dati**: `data/province-lombardia.geojson`, Istat 1° gennaio 2026 tramite OnData, CC BY 4.0, senza semplificazione (coordinate arrotondate a circa 1 m); fonte e licenza indicate in README e nelle note legali del sito
+- **Test**: aggiunti test di assegnazione per grotte vicine al confine (Lecco/Como/Bergamo) e per le grotte appena fuori dal bordo
+- **Docker**: l'immagine include la cartella `data/`
+- **Versione** 1.0.4 in app.js, cloudflare-worker.js (solo numero di versione), package.json e footer HTML

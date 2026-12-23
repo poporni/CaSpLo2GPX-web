@@ -14,6 +14,8 @@ import { initCaveDetails, openCaveDetails,
          setCaveDetailsCaves }             from './details.js';
 import { generateGpx, downloadGpx,
          buildFilename }                  from './exporter.js';
+import { loadProvinceIndex,
+         assignProvinces }                from './geometry.js';
 import { map, setCaves, setProvince,
          renderCaves, toggleDraw,
          isDrawing, undoLastVertex,
@@ -415,7 +417,7 @@ elBtnClear?.addEventListener('click', () => {
 
 // ── Avvio automatico ──────────────────────────────────────────────────────────
 async function init() {
-  log('CaSpLo2GPX web 1.0.3');
+  log('CaSpLo2GPX web 1.0.4');
   log('Scarica e converte il Catasto Speleologico Lombardo in GPX');
   log('');
   log('⬇  Download KML in corso…');
@@ -432,6 +434,13 @@ async function init() {
     State.allCaves = parseKml(kmlText, (pct, label) => setProgress(pct, label));
     setCaveDetailsCaves(State.allCaves);
     log(`✓  ${State.allCaves.length} grotte caricate`);
+
+    try {
+      assignProvinces(State.allCaves, await loadProvinceIndex());
+      log('✓  Province assegnate (confini ISTAT)');
+    } catch (e) {
+      log(`⚠  Confini province non disponibili (${e.message}): il filtro per provincia non funziona`);
+    }
 
     setProgress(95, 'Rendering mappa…');
     setCaves(State.allCaves);
